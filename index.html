@@ -349,12 +349,13 @@ var PNO_A = '1 - - - - - - - 4 - - - - - - - 1 - - - - - - - 5 - - - - - - -';
 var BASS_B = '4 . 6 . 1\' . 6 . 1 . 3 . 5 . 3 . 5 . 7 . 2\' . 7 . 1 . 5 . 3 . 1 .';
 var PNO_B = '4 - - - - - - - 1 - - - - - - - 5 - - - - - - - 1 - - - - - - -';
 var BELL_B = '1 3 5 . 1\' . 5 . 3 5 1\' . 3\' . 1\' . 2\' . 7 . 5 . 2 . 5 . 1\' - - - . . . .';
+var FLUTE_TUNE = '1 . . 3 5 . 5 3 4 . . 6 5 . 4 3 5 . . 7 2\' . 2\' 7 1\' - - - - - . .';
 var DA = ['k...s...k...s...', 'h.h.h.h.h.h.h.h.'];
 var DB = ['k...s...k..ks...', 'h.h.h.h.h.h.h.h.', 'p.......p.......'];
 Kit.music({
   title: 'Flicked Bell', by: 'Bean', kind: 'a song',
   about: 'A bright little tune that flicks upward like a finger on a bell, then walks off with a bass under it.',
-  notes: 'A rising bell figure over a walking upright bass. Halfway the drums drop out and a single clap lands late, where a clamp would be. Then a quieter bridge and back to the flick.',
+  notes: 'A rising bell figure over a walking upright bass. A flute sings the tune in the big parts. Halfway the drums drop out and a single clap lands late, where a clamp would be. Then a quieter bridge and back to the flick.',
   bpm: 112, key: 'G', scale: 'major', swing: 0.08, steps: 16,
   cover: { drawing: 12 },
   parts: {
@@ -363,7 +364,8 @@ Kit.music({
     piano: { inst: 'piano', chords: true, octave: 3, vol: 0.3, pan: -0.25, human: 0.4 },
     bell: { inst: 'bell', octave: 5, vol: 0.5, pan: 0.2, delay: 0.25, verb: 0.3 },
     pad: { inst: 'pad', chords: true, octave: 3, vol: 0.18, verb: 0.5 },
-    mar: { inst: 'marimba', octave: 4, vol: 0.3, pan: -0.4 }
+    mar: { inst: 'marimba', octave: 4, vol: 0.3, pan: -0.4 },
+    flute: { inst: 'flute', octave: 4, vol: 0.42, pan: 0.1, verb: 0.3 }
   },
   sections: {
     intro: {
@@ -382,6 +384,7 @@ Kit.music({
       piano: PNO_A,
       pad: PNO_A,
       bell: W1 + ' ' + W2,
+      flute: FLUTE_TUNE,
       mar: '3 . 5 . 3 . 5 . 4 . 6 . 4 . 6 . 3 . 5 . 3 . 5 . 5 . 4 . 3 . 2 .'
     },
     B: {
@@ -389,11 +392,12 @@ Kit.music({
       bass: BASS_B,
       piano: PNO_B,
       pad: PNO_B,
-      bell: BELL_B
+      bell: BELL_B,
+      flute: FLUTE_TUNE
     },
     gap: {
       drums: ['k...s...k...s...', '................', '................', '................', 'k...s...........', '............c...'],
-      bass: '5 . 4 . 3 . 2 . 1 . . . . . . . . . . . . . . . . . . . . . . . .',
+      bass: '5 . 4 . 3 . 2 . 1 . . . . . . . . . . . . . . . . . . . . . . . . .',
       bell: '1 3 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1\''
     },
     bridge: {
@@ -403,13 +407,13 @@ Kit.music({
       pad: '6 - - - - - - - 4 - - - - - - - 1 - - - - - - - 5 - - - - - - -',
       bell: '3 . . . 5 . . . 1\' . . . 6 . . . 5 . . . 3 . . . 2 . . . 5 . . .'
     },
-    end: {
+    out: {
       drums: ['k...s...k.......'],
       bass: '1 - - - - - - - - - - - - - - -',
       bell: '1 3 5 1\' - - - - - - - - - - - -'
     }
   },
-  song: ['intro', 'A', 'A', 'B', 'gap', 'A2', 'A2', 'B', 'bridge', 'bridge', 'B', 'B', 'A2', 'A', 'end']
+  song: ['intro', 'A', 'A', 'B', 'gap', 'A2', 'A2', 'B', 'bridge', 'bridge', 'B', 'B', 'A2', 'A', 'out']
 });
 </script>
 </body></html>
