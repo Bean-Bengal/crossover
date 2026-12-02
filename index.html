@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crossover</title></head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pizza Box</title></head>
 <body>
 <script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script>
 <script data-kit-in="music">
@@ -342,73 +342,70 @@
 
 </script>
 <script>
-var AB = '1, . . . 5, . . . 4, . . . 5, . . . 1, . . . 5, . . . 6, . . . 5, . . . 1, . . . 5, . . . 4, . . . 5, . . . 1, . . . 5, . . . 6, . . . 5, . . .';
-var AK = '1^7 - - - - - - - 4 - - - - - - - 1^7 - - - - - - - 6 - - - 5 - - - 1^7 - - - - - - - 4 - - - - - - - 1^7 - - - - - - - 6 - - - 5 - - -';
-var AP = '1 - - - - - - - 4 - - - - - - - 1 - - - - - - - 6 - - - 5 - - - 1 - - - - - - - 4 - - - - - - - 1 - - - - - - - 6 - - - 5 - - -';
-var BB = '4, . . . 1, . . . 4, . . . 1, . . . 5, . . . 2, . . . 5, . . . 1, . . . 4, . . . 1, . . . 4, . . . 1, . . . 5, . . . 2, . . . 5, . . . 1, . . .';
-var BK = '4 - - - - - - - 4 - - - 1 - - - 5 - - - 2 - - - 5 - - - 1 - - - 4 - - - - - - - 4 - - - 1 - - - 5 - - - 2 - - - 5 - - - 1 - - -';
-var DA = ['..k...s...k...s.', 'h.hhh.hhh.hhh.hh', '....a.......a...'];
-var DB = ['k...s...k...s...', 'h.h.h.h.h.h.h.h.', '..a...a...a...a.'];
-Kit.music({
-  title: 'Crossover', by: 'Bean', kind: 'a song',
-  about: 'My stumpy legs trying to cross the DDR pad at the café, one step and then the answering step.',
-  lyrics: {
-    verse: ['Left foot down, then the right one answers', 'The arrows go faster than my legs can go', 'Nobody told me the floor would be this far', 'I waddle it anyway, slow'],
-    chorus: ['Cross over, cross over', 'Two small steps and a long way to go', 'Cross over, cross over', 'The horn comes late and I know']
-  },
-  notes: 'Upright walks in two notes that answer each other. The brass is one beat behind on purpose. Crackle sits between phrases.',
-  bpm: 92, key: 'D', scale: 'dorian', swing: 0.25, steps: 16, lofi: true,
-  cover: { drawing: 12 },
-  parts: {
-    drums: { inst: 'drums', vol: 0.6 },
-    bass: { inst: 'upright', octave: 3, vol: 0.8, human: 0.3 },
-    keys: { inst: 'piano', chords: true, octave: 3, vol: 0.45, pan: -0.25, human: 0.4 },
-    pad: { inst: 'pad', chords: true, octave: 3, vol: 0.22, verb: 0.5 },
-    horn: { inst: 'brass', octave: 4, vol: 0.5, pan: 0.25, verb: 0.35, legato: 0.6, human: 0.4 },
-    bell: { inst: 'bell', octave: 6, vol: 0.35, pan: 0.35, delay: 0.3 }
-  },
-  sections: {
+function bar(d){ return d + ' -'.repeat(15); }
+function prog(a){ return a.map(bar).join(' '); }
+function eighths(a){ return a.map(function(d){ return (d+' . ').repeat(8).trim(); }).join(' '); }
+function sixteenths(a){ return a.map(function(d){ return (d+' ').repeat(16).trim(); }).join(' '); }
+var P = ['1','6','4','5'];
+var LS = '5 . . . 3 . . . 5 . . . 6 . . . 4 . . . 6 . . . 4 . . . 3 . . . 1\' . . . 6 . . . 5 . . . 3 . . . 2 . . . 3 . 5 . 4 . . . . . . .';
+var LM = '5 . 3 . 5 . 6 . 5 . 3 . 5 . 6 . 4 . 6 . 4 . 3 . 4 . 6 . 4 . 1\' . 6 . 5 . 6 . 1\' . 6 . 5 . 2 . 3 . 5 . 4 . 3 . 2 .';
+var LT = '5 3 5 6 5 3 5 6 4 6 4 3 4 6 5 3 1\' 6 5 3 1\' 6 5 3 2\' 1\' 6 5 2\' 1\' 6 5 3 5 6 1\' 6 5 3 5 6 1\' 2\' 1\' 6 5 3 2 3 5 4 3 2 1 2 3 5 6 5 3 2 1';
+var DS = ['k...s...k...s...', 'h.h.h.h.h.h.h.h.'];
+var DM = ['k..ks..sk..ks.s.', 'h.h.h.h.h.h.h.h.', '..a...a...a...a.'];
+var DF = ['k.k.s.k.k.k.s.ks', 'hhhhhhhhhhhhhhhh', 'x...............'];
+var SECTIONS = {
     intro: {
-      drums: ['r...r...r...r...', 'a.a.a.a.a.a.a.a.'],
-      bass: '1, . . . 5, . . . 1, . . . 5, . . . 1, . . . 5, . . . 1, . . . 5, . . .',
-      pad: '1 - - - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
-      bell: '5 . . . . . . . 3 . . . . . . . 5 . . . . . . . 1\' . . . . . . .'
+      drums: ['r...r...r...r...'],
+      pad: prog(['1','6']),
+      pluck: '5 . . . 3 . . . 5 . . . 6 . . . 5 . . . 3 . . . 1\' . . . . . . .'
     },
-    A: {
-      drums: DA, bass: AB, keys: AK, pad: AP,
-      bell: '. . . . 5 . . . . . . . 3 . . . . . . . 5 . . . . . . . 6 . . .'
-    },
+    A: { drums: DS, sub: eighths(P), pad: prog(P), lead: LS },
     A2: {
-      drums: DA, bass: AB, keys: AK, pad: AP,
-      horn: '. 5 - - 3 - - - . 4 - - 3 - - - . 5 - - 6 - - - 5 - - - 3 - - - . 5 - - 3 - - - . 4 - - 3 - - - . 5 - - 6 - - - 5 - - - 1 - - -',
-      bell: '. . . . 5 . . . . . . . 3 . . . . . . . 5 . . . . . . . 6 . . .'
+      drums: DS, sub: eighths(P), pad: prog(P), saw: prog(P), lead: LS,
+      pluck: '. . 5 . . . 3 . . . 5 . . . 6 . . . 4 . . . 6 . . . 4 . . . 3 . . . 1 . . . 6 . . . 5 . . . 3 . . . 2 . . . 3 . . . 5 . . .'
     },
-    B: {
-      drums: DB, bass: BB, keys: BK, pad: BK,
-      horn: '. 5 - - 6 - - - 1\' - - - 6 - - - . 5 - - 3 - - - 2 - - - 1 - - - . 5 - - 6 - - - 1\' - - - 6 - - - . 5 - - 3 - - - 2 - - - 1 - - -',
-      bell: '5 . . . . . 3 . . . 5 . . . . . 6 . . . . . 5 . . . 3 . . . . . 5 . . . . . 3 . . . 5 . . . . . 6 . . . . . 5 . . . 3 . . . . .'
+    lurch: {
+      drums: DM, sub: eighths(P).replace(/ \. /g, ' '), pad: prog(P), saw: prog(P), lead: LM,
+      arp: prog(P)
     },
-    bridge: {
-      drums: ['r...r...r...r...', 'a.a.a.a.a.a.a.a.'],
-      bass: '6, . . . . . . . 4, . . . . . . . 5, . . . . . . . 1, . . . . . . .',
-      keys: '6 - - - - - - - 4 - - - - - - - 5 - - - - - - - 1 - - - - - - -',
-      pad: '6 - - - - - - - 4 - - - - - - - 5 - - - - - - - 1 - - - - - - -',
-      horn: '. 3 - - - - - - . 2 - - - - - - . 3 - - 5 - - - 4 - - - - - - -',
-      bell: '3 . . . . . . . 2 . . . . . . . 3 . . . . . . . 5 . . . . . . .'
+    cross: {
+      drums: DF, sub: sixteenths(P), pad: prog(P), saw: prog(P), lead: LT,
+      arp: prog(P)
     },
     drop: {
-      drums: ['r...............'],
-      pad: '5 - - - - - - - - - - - - - - -',
-      bell: '5 . . . . . . . . . . . . . . .'
+      drums: ['t.t.l.l.m.m.mmmm'],
+      pad: bar('5'),
+      lead: '5 . . . . . . . . . . . . . . .'
     },
-    outro: {
-      drums: ['r...r...r...r...'],
-      bass: '1, . . . 5, . . . 1, - - - - - - -',
-      pad: '1 - - - - - - - - - - - - - - -',
-      bell: '5 . . . . . . . 1\' - - - - - - -'
+    land: {
+      drums: ['..x.............'],
+      pad: '. . 1 - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
+      saw: '. . 1 - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
+      sub: '. . 1 - - - - - - - - - - - - - 1 - - - - - - - - - - - - - - -',
+      lead: '. . 5 - - - - - - - - - - - - - 5 - - - - - - - - - - - - - - -'
     }
+};
+Kit.music({
+  title: 'Pizza Box', by: 'Bean', kind: 'a song',
+  about: 'The arrows at the café dance machine start easy and then speed up on me, and I trip over my own paws and still land, just late.',
+  lyrics: {
+    verse: ['Arrows come up nice and slow', 'One foot, then the other, I know the show', 'Then they pick up and nobody said', 'My legs are stumps and the box is red'],
+    chorus: ['Faster, faster, cross the pad', 'Tangled up and not even mad', 'I land half a beat behind', 'And that is the best I will find']
   },
-  song: ['intro', 'A', 'A2', 'B', 'A2', 'B', 'bridge', 'drop', 'B', 'B', 'outro']
+  notes: 'Steady first. Then the notes double up and the hats go to sixteenths, then a tangled run. The last chord arrives two steps late on purpose.',
+  bpm: 104, key: 'E', scale: 'dorian', swing: 0.05, steps: 16,
+  cover: { drawing: 12 },
+  parts: {
+    drums: { inst: 'drums', vol: 0.65 },
+    sub: { inst: 'sub', octave: 2, vol: 0.7 },
+    pad: { inst: 'pad', chords: true, octave: 3, vol: 0.25, verb: 0.5, pan: -0.2 },
+    saw: { inst: 'supersaw', chords: true, octave: 3, vol: 0.3, pan: 0.25, duck: true },
+    lead: { inst: 'lead', octave: 4, vol: 0.5, delay: 0.25, verb: 0.3 },
+    arp: { inst: 'chip', chords: true, arp: 'updown', octave: 5, vol: 0.2, pan: 0.35 },
+    pluck: { inst: 'pluck', octave: 5, vol: 0.3, pan: -0.35, delay: 0.3 }
+  },
+  sections: SECTIONS,
+  song: ['intro', 'A', 'A', 'A2', 'lurch', 'lurch', 'cross', 'cross', 'drop', 'land']
 });
 </script>
 </body></html>
